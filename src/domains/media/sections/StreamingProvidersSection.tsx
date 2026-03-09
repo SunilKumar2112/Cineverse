@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import type { WatchProviderRegion, WatchProvider } from '../../services/tmdb';
+import type { WatchProviderRegion, WatchProvider } from '../../../services/tmdb';
 import { HiOutlineExternalLink } from 'react-icons/hi';
 
 interface StreamingProvidersSectionProps {

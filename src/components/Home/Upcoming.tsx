@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { useUpcomingMovies } from '../../services/hooks';
 import { MediaCard } from '../shared/MediaCard';
 import { UpcomingSkeleton } from '../shared/Skeletons';

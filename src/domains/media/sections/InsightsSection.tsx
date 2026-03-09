@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import type { MediaDetailsDeep } from '../../services/tmdb';
+import type { MediaDetailsDeep, Genre } from '../../../services/tmdb';
 import { BiTrendingUp, BiBarChartAlt2, BiTerminal, BiShieldQuarter } from 'react-icons/bi';
 
 interface InsightsSectionProps {
@@ -59,7 +59,7 @@ export function InsightsSection({ media }: InsightsSectionProps) {
                             <div className="p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-accent/30 transition-colors">
                                 <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-3">Market Classification</h5>
                                 <div className="flex flex-wrap gap-2">
-                                    {media.genres.map(g => (
+                                    {media.genres.map((g: Genre) => (
                                         <span key={g.id} className="text-[10px] font-bold text-white bg-white/10 px-3 py-1 rounded-full uppercase">{g.name}</span>
                                     ))}
                                 </div>
@@ -97,7 +97,7 @@ export function InsightsSection({ media }: InsightsSectionProps) {
                         </div>
                         <div className="p-6 bg-white/5 rounded-2xl border border-white/5">
                             <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-3">System Mapping</h5>
-                            <p className="text-white font-black text-xl uppercase tracking-tighter">{media.genres.map(g => g.name).join(' // ')}</p>
+                            <p className="text-white font-black text-xl uppercase tracking-tighter">{media.genres.map((g: Genre) => g.name).join(' // ')}</p>
                         </div>
                     </motion.div>
                 );
@@ -109,48 +109,37 @@ export function InsightsSection({ media }: InsightsSectionProps) {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-6"
                     >
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-secondary/30 transition-colors">
-                                <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-3">Genre</h5>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="p-8 bg-white/5 rounded-3xl border border-white/10 space-y-4">
+                                <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px]">Classification</h5>
                                 <div className="flex flex-wrap gap-2">
-                                    {media.genres.map(g => (
+                                    {media.genres.map((g: Genre) => (
                                         <span key={g.id} className="text-xs font-bold text-white bg-white/10 px-3 py-1 rounded-full uppercase">{g.name}</span>
                                     ))}
                                 </div>
                             </div>
-                            <div className="p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-secondary/30 transition-colors">
-                                <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-3">Duration</h5>
-                                <p className="text-white font-black text-2xl uppercase tracking-tighter">{media.runtime ? `${media.runtime}m` : 'Variable'}</p>
-                            </div>
-                            <div className="p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-secondary/30 transition-colors">
-                                <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-3">Similar</h5>
-                                <p className="text-white font-black text-2xl uppercase tracking-tighter">{media.recommendations?.results?.length || 0} Matches</p>
+                            <div className="p-8 bg-white/5 rounded-3xl border border-white/10">
+                                <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-4">Specs</h5>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p className="text-white/30 text-[8px] font-black uppercase">Resolution</p>
+                                        <p className="text-white font-mono text-xs font-bold tabular-nums">4K / HDR10+</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-white/30 text-[8px] font-black uppercase">Audio</p>
+                                        <p className="text-white font-mono text-xs font-bold tabular-nums">ATMOS 7.1</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div className="p-8 bg-white/5 rounded-3xl border border-white/10">
-                            <h5 className="text-white/40 font-bold uppercase tracking-widest text-[9px] mb-4">Brief</h5>
-                            <p className="text-white/70 text-sm leading-relaxed indent-8">
-                                The story uses a {media.genres[0]?.name || 'cinematic'} foundation to construct a {media.runtime && media.runtime > 120 ? 'deeply immersive' : 'focused and impactful'} experience.
-                            </p>
-                        </div>
-                    </motion.div>
-                );
-            case 'technical':
-                return (
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-6"
-                    >
                         <div className="p-8 bg-background/50 backdrop-blur-3xl rounded-3xl border border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8">
                             <div className="space-y-2">
-                                <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.2em]">Resolution</p>
-                                <p className="text-white font-mono text-xl font-bold tabular-nums">4K / HDR10+</p>
+                                <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.2em]">Duration</p>
+                                <p className="text-white font-mono text-xl font-bold tabular-nums">{media.runtime ? `${media.runtime}m` : 'Variable'}</p>
                             </div>
                             <div className="space-y-2">
-                                <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.2em]">Audio</p>
-                                <p className="text-white font-mono text-xl font-bold tabular-nums">ATMOS 7.1</p>
+                                <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.2em]">Similar</p>
+                                <p className="text-white font-mono text-xl font-bold tabular-nums">{media.recommendations?.results?.length || 0}</p>
                             </div>
                             <div className="space-y-2">
                                 <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.2em]">Assets</p>

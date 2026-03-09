@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiPlay, HiPhotograph } from 'react-icons/hi';
 import { MediaLightboxViewer } from './MediaLightboxViewer';
+import type { Video, TMDBImage } from '../../../services/tmdb';
 
 interface MediaGalleryPanelProps {
     videos: Video[];
-    images: Image[];
+    images: TMDBImage[];
 }
 
 type MediaTabType = 'trailers' | 'visuals';

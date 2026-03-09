@@ -37,29 +37,27 @@ export async function fetchFromTMDB<T>(endpoint: string, params: Record<string, 
 
 // Specific API Calls
 
-export interface Movie {
+export interface BaseMedia {
     id: number;
-    title: string;
     overview: string;
     poster_path: string | null;
     backdrop_path: string | null;
-    release_date: string;
     vote_average: number;
     genre_ids: number[];
 }
 
-export interface TVShow {
-    id: number;
+export interface Movie extends BaseMedia {
+    title: string;
+    release_date: string;
+}
+
+export interface TVShow extends BaseMedia {
     name: string;
-    overview: string;
-    poster_path: string | null;
-    backdrop_path: string | null;
     first_air_date: string;
-    vote_average: number;
-    genre_ids: number[];
 }
 
 export type Media = Movie | TVShow;
+export type MediaItem = Media & { media_type?: string };
 
 export interface Genre {
     id: number;
@@ -81,7 +79,7 @@ export interface Video {
     type: string;
 }
 
-export interface Image {
+export interface TMDBImage {
     file_path: string;
     width: number;
     height: number;
@@ -100,7 +98,11 @@ export interface WatchProviderRegion {
     buy?: WatchProvider[];
 }
 
-export interface MediaDetailsDeep extends Movie, TVShow {
+export interface MediaDetailsDeep extends BaseMedia {
+    title?: string;
+    name?: string;
+    release_date?: string;
+    first_air_date?: string;
     genres: Genre[];
     runtime?: number;
     episode_run_time?: number[];
@@ -115,7 +117,7 @@ export interface MediaDetailsDeep extends Movie, TVShow {
         results: Video[];
     };
     images: {
-        backdrops: Image[];
+        backdrops: TMDBImage[];
     };
     recommendations: PaginatedResponse<Media>;
     "watch/providers"?: {
