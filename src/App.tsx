@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { PrimaryNavigation as Navbar } from './domains/navigation/PrimaryNavigation'
 import { Home } from './pages/Home'
 import { Movies } from './pages/Movies'
@@ -23,6 +24,7 @@ function App() {
         <Route path="/kids" element={<Kids />} />
         <Route path="/:type/:id" element={<MediaDetails />} />
       </Routes>
+      <Analytics />
     </Router>
   )
 }
