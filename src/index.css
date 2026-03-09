@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@theme {
+  --color-background: oklch(12% 0.01 250);
+  /* Neutral Executive Dark */
+  --color-foreground: oklch(98% 0.005 250);
+  /* Clean White */
+
+  --color-primary: oklch(100% 0 0);
+  /* High Contrast White */
+  --color-secondary: oklch(65% 0.02 250);
+  /* Professional Muted Slate */
+  --color-accent: oklch(70% 0.12 250);
+  /* Subtle Executive Blue Accent */
+
+  --font-sans: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-synthetic: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100vh;
+    /* Cleaner, less flashy background gradient */
+    background: radial-gradient(circle at 50% 0%, oklch(18% 0.01 250) 0%, oklch(12% 0.01 250) 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+    text-wrap: balance;
+    /* Vercel UX Guideline */
+  }
+
+  /* Vercel UX: Tabular numbers for metrics */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Vercel UX: Focus states */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+  }
+}
+
+/* Premium Utilities */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Sleek Executive Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(30% 0.01 250);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(45% 0.01 250);
+}
